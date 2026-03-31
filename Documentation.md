@@ -93,6 +93,6 @@ Returns the compiled level string ready for .gmd or level data injection.
 ---
 
 ### IMPORTANT
-Many objects and params was typed by an AI with ids
-so ids for objects/params can be wrong!
+Many objects and parameters was typed by an AI with ids
+so ids for objects/parameters can be wrong!
 BUT you can always just use ids instead of their names!
