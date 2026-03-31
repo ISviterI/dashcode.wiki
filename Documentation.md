@@ -92,7 +92,7 @@ Returns the compiled level string ready for .gmd or level data injection.
 
 ---
 
-### IMPORTANT
+## IMPORTANT
 Many objects and parameters was typed by an AI with ids
 so ids for objects/parameters can be wrong!
 BUT you can always just use ids instead of their names!
