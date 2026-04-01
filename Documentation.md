@@ -84,5 +84,5 @@ The `build_timeline()` method allows you to script events chronologically.
 dashcode.build_timeline([
     {"Index": "wait", "Value": 1.0}, # Wait 1 second
     {"Index": "spawn", "Value": 10}, # Activate Group 10
-    {"Index": "toggle", "Value": {"TGroup": 1, "ActivateGroup": 5}} 
+    {"Index": "toggle", "Value": {"TGroup": 1, "ActivateGroup": 1, "Group":10}} # toggle trigger with group 10
 ])
