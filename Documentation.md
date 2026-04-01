@@ -1,4 +1,4 @@
-# Dashcode Documentation (v1.2.3)
+# Dashcode Documentation (v1.2.4)
 
 Welcome to the official documentation for **Dashcode**, a Python library designed to simplify Geometry Dash level generation (compatible with 2.2+).
 
@@ -46,7 +46,7 @@ Scripts events chronologically using a list of triggers.
 ### `.decode_objects()`
 Converts the internal object list into a raw GD-formatted string (separated by `;`).
 
-### `.create_gmd_file(level_name, author_name, objects_string)`
+### `.create_gmd_file(level_name, objects_string)`
 The final packaging step:
 1. Compresses data using `gzip`.
 2. Encodes to URL-safe `base64`.
@@ -82,7 +82,7 @@ Use these keys in the `params` dictionary to control object properties:
 
 ---
 
-## Quick Start Example (v1.2.3)
+## Quick Start Example (v1.2.4)
 
 ```python
 from dashcode import Dashcode
@@ -97,5 +97,5 @@ dc.addobject("yorb", {"X": 5, "Y": 1})
 
 # 3. Generate and Export
 raw = dc.decode_objects()
-xml = dc.create_gmd_file("My Level", "Author", raw)
+xml = dc.create_gmd_file("My Level", raw)
 dc.export_gmd(xml, "MyLevel") # Creates MyLevel.gmd
