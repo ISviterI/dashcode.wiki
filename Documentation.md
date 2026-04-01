@@ -43,7 +43,7 @@ You can use these names in the addobject() method instead of raw IDs.
 | Alias | ID | Description |
 | :--- | :--- | :--- |
 | checkpoint | 2063 | Platformer Checkpoint |
-| coin | 1329 | Secret Coin |
+| coin | 1329 | User Coin |
 | end | 3600 | Level End Trigger |
 | reverse | 1912 | Reverse Trigger |
 | alpha | 1007 | Alpha Trigger |
