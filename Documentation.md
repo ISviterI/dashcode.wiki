@@ -70,11 +70,12 @@ When passing the params dictionary, use these keys. Dashcode maps them to the in
 
 ## Prefabs
 
-| Key | Params | Purpose |
+| Key | Params | Purpose | Req Parameters |
 | :--- | :--- | :--- |
-| Wall | Y | Creates a wall |
-| Platform | X | Creates a platform or floor |
-| Square | X,Y | Creates a square of objects |
+| Wall | Y | Creates a wall | X,Y,EY |
+| Platform | X | Creates a platform or floor | X,Y,EX |
+| Square | X,Y | Creates a square of objects | X,Y,EX,EY |
+| Corridor | X | Creates a corridor | X,Y,EX,Y |
 
 ---
 
