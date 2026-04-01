@@ -1,4 +1,4 @@
-Dashcode examples:
+Dashcode examples (1.2.4):
 
 Example 1 (Spikes and orbs):
 ```python
@@ -14,13 +14,12 @@ dc.addobject("yorb", {"X": 10, "Y": 2})
 
 # converting it in .gmd file
 
-objstring = dc.decode_objects()
-filedata = dc.create_gmd_file("Example1", "Doesn't matter", objstring)
+decoded = dc.decode_objects()
+filedata = dc.create_gmd_file("basic_example", decoded)
 
 # creating .gmd file
 
-with open(f"example1.gmd", "w", encoding="utf-8") as f:
-    f.write(filedata)
+dc.export_gmd(filedata,"basic_example")
 ```
 
 Example 2 (prefab):
@@ -40,12 +39,11 @@ dashcode.addprefab("block", {"X":2,"Y":0, "EY": 10}, "wall")
 # decoding and creating level
 
 decoded = dashcode.decode_objects()
-filedata = dashcode.create_gmd_file("prefab_example", "Doesn't matter", decoded)
+filedata = dashcode.create_gmd_file("prefab_example", decoded)
 
 # creating .gmd file
 
-with open(f"prefab_example.gmd", "w", encoding="utf-8") as f:
-    f.write(filedata)
+dashcode.export_gmd(filedata,"prefab_example")
 ```
 
 Example 3 (Timeline):
@@ -77,10 +75,9 @@ dashcode.build_timeline(
 # decoding and creating level
 
 decoded = dashcode.decode_objects()
-filedata = dashcode.create_gmd_file("timeline_example", "Doesn't matter", decoded)
+filedata = dashcode.create_gmd_file("timeline_example", decoded)
 
 # creating .gmd file
 
-with open(f"timeline_example.gmd", "w", encoding="utf-8") as f:
-    f.write(filedata)
+dashcode.export_gmd(filedata,"timeline_example")
 ```
