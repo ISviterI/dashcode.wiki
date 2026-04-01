@@ -99,7 +99,7 @@ Override the parameter mapping if new IDs are discovered.
 ### decode_objects()
 Returns the compiled level string ready for .gmd or level data injection.
 
-### addprefab(obj_name,params,prefab)
+### addprefab(obj_name:str,params:dict,prefab:str)
 Adds object(s) with prefab parameters
 
 ---
