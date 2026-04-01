@@ -1,6 +1,6 @@
-# Dashcode Documentation (v1.2.1)
+# Dashcode Documentation (v1.2.3)
 
-Welcome to the official documentation for Dashcode, a Python library designed to simplify Geometry Dash level generation (compatible with 2.2+).
+Welcome to the official documentation for **Dashcode**, a Python library designed to simplify Geometry Dash level generation (compatible with 2.2+).
 
 ---
 
@@ -13,76 +13,89 @@ Dashcode uses a grid-based coordinate system aligned with the GD Editor.
 
 ---
 
+## API Reference (Methods)
+
+### `Dashcode()`
+Initializes the main class, creates the object list, and loads default ID/Parameter aliases.
+
+### `.addobject(obj, params)`
+Adds a single object to the level.
+* **obj** (str | int): Alias (e.g., `"spike"`) or raw Object ID.
+* **params** (dict): Dictionary of parameters (`X`, `Y` are required).
+
+### `.addprefab(obj, params, prefab)`
+Generates complex structures from a single object type.
+* **obj** (str): Object type (e.g., `"block"`).
+* **params** (dict): Base coordinates and dimensions (`EX` for length, `EY` for height).
+* **prefab** (str): Prefab type:
+    * `"wall"`: Vertical pillar.
+    * `"platform"`: Horizontal line.
+    * `"square"`: Filled rectangle.
+    * `"corridor"`: Parallel floor and ceiling lines.
+
+### `.build_timeline(timeline)`
+Scripts events chronologically using a list of triggers.
+* **timeline** (list): List of dictionaries with `Index` and `Value`.
+* Use `{"Index": "wait", "Value": 1.0}` to delay subsequent events.
+
+### `.export_gmd(filedata, filename="Level")`
+**New in v1.2.3!** Saves generated data into a `.gmd` file.
+* Automatically handles file writing.
+* Ready for import into Geometry Dash via save managers.
+
+### `.decode_objects()`
+Converts the internal object list into a raw GD-formatted string (separated by `;`).
+
+### `.create_gmd_file(level_name, author_name, objects_string)`
+The final packaging step:
+1. Compresses data using `gzip`.
+2. Encodes to URL-safe `base64`.
+3. Wraps everything into a valid GD `.plist` XML structure.
+
+---
+
 ## Built-in Object Aliases
 
-You can use these names in the `addobject()` and `addprefab()` methods instead of raw IDs.
-
-### Blocks and Hazards
-| Alias | ID | Description |
-| :--- | :--- | :--- |
-| **block** | 1 | Basic square block |
-| **spike** | 8 | Standard hazard |
-| **yorb** | 36 | Yellow Orb |
-| **monster** | 918 | Animated monster |
-| **bush** | 128 | Decoration bush |
-| **cloud** | 129 | Decoration cloud |
-
-### Portals and Gamemodes
-| Alias | ID | Gamemode |
-| :--- | :--- | :--- |
-| **p_cube** | 12 | Cube Portal |
-| **p_ship** | 13 | Ship Portal |
-| **p_ball** | 47 | Ball Portal |
-| **p_ufo** | 111 | UFO Portal |
-| **p_wave** | 660 | Wave Portal |
-| **p_robot** | 745 | Robot Portal |
-| **p_spider** | 1331 | Spider Portal |
-| **p_swing** | 1933 | Swing Portal |
-
-### Triggers and 2.2 Features
-| Alias | ID | Description |
-| :--- | :--- | :--- |
-| **spawn** | 1268 | Spawn Trigger (v1.2.1 logic) |
-| **alpha** | 1007 | Alpha Trigger |
-| **toggle** | 1049 | Toggle Trigger |
-| **rotate** | 1346 | Rotation Trigger |
-| **zoom** | 1913 | Camera Zoom Trigger |
-| **reverse** | 1912 | Reverse Trigger |
-| **checkpoint** | 2063 | Platformer Checkpoint |
-| **coin** | 1329 | User Coin |
-| **end** | 3600 | Level End Trigger |
+| Category | Alias Examples |
+| :--- | :--- |
+| **Hazards** | `spike`, `monster`, `yorb` |
+| **Deco** | `bush`, `cloud`, `coin` |
+| **Gamemodes** | `p_cube`, `p_ship`, `p_ball`, `p_wave`, `p_swing` |
+| **Triggers** | `alpha`, `toggle`, `spawn`, `zoom`, `reverse`, `end` |
 
 ---
 
 ## Parameter Mapping
 
-When passing the `params` dictionary, use these keys to map to internal GD data keys.
+Use these keys in the `params` dictionary to control object properties:
 
 | Key | GD ID | Purpose |
 | :--- | :--- | :--- |
-| **Group** | 57 | Assigns a Group ID to an object |
-| **TGroup** | 51 | Target Group (for triggers) |
-| **ActivateGroup** | 56 | Group to be toggled (Toggle Trigger) |
-| **Delay** | 63 | Delay in seconds (Spawn Trigger) |
-| **SpawnTrigger** | 62 | Enable "Spawn Triggered" mode (1/0) |
-| **MultiTrigger** | 87 | Enable "Multi Trigger" mode (1/0) |
-| **Duration** | 10 | Effect time (seconds) |
+| **Group** | 57 | Assign Object Group ID |
+| **TGroup** | 51 | Target Group ID (for triggers) |
+| **Duration** | 10 | Effect time in seconds |
 | **Alpha** | 11 | Opacity (0.0 to 1.0) |
-| **TouchTrigger** | 11 | Set to 1 for Touch Activation |
 | **ScaleX / ScaleY** | 128 / 129 | Object scaling |
-| **RotateDegrees** | 68 | Total rotation degrees |
+| **RotateDegrees** | 68 | Total rotation |
 | **Red / Green / Blue** | 7 / 8 / 9 | RGB Color channels |
+| **Delay** | 63 | Spawn Trigger delay |
 
 ---
 
-## Timelines (v1.2.0)
+## Quick Start Example (v1.2.3)
 
-The `build_timeline()` method allows you to script events chronologically.
-
-**Syntax:**
 ```python
-dashcode.build_timeline([
-    {"Index": "wait", "Value": 1.0}, # Wait 1 second
-    {"Index": "spawn", "Value": 10}, # Activate Group 10
-    {"Index": "toggle", "Value": {"TGroup": 1, "ActivateGroup": 1, "Group":10}} # toggle trigger with group 10
-])
+from dashcode import Dashcode
+
+dc = Dashcode()
+
+# 1. Add a platform 10 blocks long
+dc.addprefab("block", {"X": 0, "Y": 0, "EX": 10}, "platform")
+
+# 2. Add a jump orb
+dc.addobject("yorb", {"X": 5, "Y": 1})
+
+# 3. Generate and Export
+raw = dc.decode_objects()
+xml = dc.create_gmd_file("My Level", "Author", raw)
+dc.export_gmd(xml, "MyLevel") # Creates MyLevel.gmd
