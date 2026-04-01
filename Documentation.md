@@ -46,6 +46,9 @@ Scripts events chronologically using a list of triggers.
 ### `.decode_objects()`
 Converts the internal object list into a raw GD-formatted string (separated by `;`).
 
+### `.get_free_group()`
+Finds a free group int and returs it.
+
 ### `.create_gmd_file(level_name, objects_string)`
 The final packaging step:
 1. Compresses data using `gzip`.
