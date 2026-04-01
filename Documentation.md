@@ -68,6 +68,14 @@ When passing the params dictionary, use these keys. Dashcode maps them to the in
 | NoTouch | 13 | Disables touch interaction |
 | Hide | 11 | Hides object |
 
+## Prefabs
+
+| Key | Params | Purpose |
+| :--- | :--- | :--- |
+| Wall | Y | Creates a wall |
+| Platform | X | Creates a platform or floor |
+| Square | X,Y | Creates a square of objects |
+
 ---
 
 ## Methods API
@@ -89,6 +97,9 @@ Override the parameter mapping if new IDs are discovered.
 
 ### decode_objects()
 Returns the compiled level string ready for .gmd or level data injection.
+
+### addprefab(obj_name,params,prefab)
+Adds object(s) with prefab parameters
 
 ---
 
