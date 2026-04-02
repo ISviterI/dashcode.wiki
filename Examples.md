@@ -48,6 +48,8 @@ dashcode.export_gmd(filedata,"prefab_example")
 
 Example 3 (Timeline):
 ```python
+# 1.3.0 UPDATE CHANGED TIMELINES! OLD CODE MAY NOT WORK!
+
 # getting library
 
 from dashcode import Dashcode
@@ -59,19 +61,21 @@ dashcode = Dashcode()
 dashcode.addobject("end",{"X": 5, "Y": 2, "TouchTrigger":1})
 dashcode.addprefab("block", {"X": 7, "Y": 0, "Group":1, "EY": 5}, "wall")
 
-# building timeline
+# creating timeline (UPDATED)
+tl = dashcode.build_timeline()
+# setup:
+tl.spawn_trigger_enabled = True # it will enable SpawnTrigger and MultiTrigger on all spawn triggers created with .spawn() (you can activate timelines manually with this)
+tl.spawn_trigger_on_objects = True # it will enable SpawnTrigger and MultiTrigger on all objects created with .create_object()
+tl.create_object("block",{"X":5,"Y":1.2}) # timelines can create objects using this!
+tl.create_object("toggle",{"TGroup":1,"Group":2}) # toggle trigger that destroys the wall
+tl.create_object("toggle",{"TGroup":1,"Group":3, "ActivateGroup":1}) # toggle trigger that brings the wall back
+# timeline:
+tl.spawn(2) # activates group 2 (toggle trigger that destroys the wall)
+tl.wait(0.5) # waits 0.5 seconds
+tl.spawn(3) # activates group 3 (toggle trigger that brings the wall back)
+# done!
 
-dashcode.build_timeline(
-    [
-        {"Index":"block","Value":{"X":5,"Y":5}}, # you can also add any object from objects dict!
-        {"Index":"toggle","Value":{"TGroup":1,"Group":2,"SpawnTrigger":1,"MultiTrigger":1}}, # toggle trigger that will destroy the wall
-        {"Index":"toggle","Value":{"TGroup":1,"Group":3,"SpawnTrigger":1,"MultiTrigger":1,"ActivateGroup":1}}, # toggle trigger that brings the wall back
-        {"Index":"wait","Value":0.5}, # wait so it won't activate at the start
-        {"Index":"spawn","Value":2}, # spawn trigger that destroys the wall
-        {"Index":"wait","Value":0.5}, # wait so next spawn trigger won't activate immediately
-        {"Index":"spawn","Value":3}, # spawn trigger that brings the wall back
-    ]
-)
+dashcode.addobject("spawn",{"X":5,"Y":1.2,"TouchTrigger":1,"TGroup":tl.spawn_group})
 
 # decoding and creating level
 
