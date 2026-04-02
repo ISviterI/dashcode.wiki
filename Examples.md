@@ -1,4 +1,4 @@
-Dashcode examples (1.3.0):
+Dashcode examples (1.3.1):
 
 Example 1 (Spikes and orbs):
 ```python
@@ -61,18 +61,18 @@ dashcode = Dashcode()
 dashcode.addobject("end",{"X": 5, "Y": 2, "TouchTrigger":1})
 dashcode.addprefab("block", {"X": 7, "Y": 0, "Group":1, "EY": 5}, "wall")
 
-# creating timeline (UPDATED)
+# creating timeline
 tl = dashcode.build_timeline()
 # setup:
 tl.spawn_trigger_enabled = True # it will enable SpawnTrigger and MultiTrigger on all spawn triggers created with .spawn() (you can activate timelines manually with this)
 tl.spawn_trigger_on_objects = True # it will enable SpawnTrigger and MultiTrigger on all objects created with .create_object()
 tl.create_object("block",{"X":5,"Y":1.2}) # timelines can create objects using this!
-tl.create_object("toggle",{"TGroup":1,"Group":2}) # toggle trigger that destroys the wall
-tl.create_object("toggle",{"TGroup":1,"Group":3, "ActivateGroup":1}) # toggle trigger that brings the wall back
+tl.create_object("toggle",{"TGroup":1,"Group":3}) # toggle trigger that destroys the wall
+tl.create_object("toggle",{"TGroup":1,"Group":4, "ActivateGroup":1}) # toggle trigger that brings the wall back
 # timeline:
-tl.spawn(2) # activates group 2 (toggle trigger that destroys the wall)
+tl.spawn(3) # activates group 3 (toggle trigger that destroys the wall)
 tl.wait(0.5) # waits 0.5 seconds
-tl.spawn(3) # activates group 3 (toggle trigger that brings the wall back)
+tl.spawn(4) # activates group 4 (toggle trigger that brings the wall back)
 # done!
 
 dashcode.addobject("spawn",{"X":5,"Y":1.2,"TouchTrigger":1,"TGroup":tl.spawn_group})
