@@ -76,7 +76,7 @@ tl.spawn(4) # activates group 4 (toggle trigger that brings the wall back)
 # done!
 
 dashcode.addobject("spawn",{"X":5,"Y":1.2,"TouchTrigger":1,"TGroup":tl.spawn_group}) # adding spawn trigger that will activate the timeline
-dashcode.addobject("h_block",{"X":5,"Y":1}) # adding h block so the player doesn't die when we jump in the block
+dashcode.addobject("h_block",{"X":5,"Y":1.3}) # adding h block so the player doesn't die when we jump in the block
 
 # decoding and creating level
 
