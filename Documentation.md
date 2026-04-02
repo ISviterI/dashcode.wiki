@@ -117,5 +117,5 @@ dc.addobject("end", {"X": 20, "Y": 0})
 
 # 4. Export
 raw = dc.decode_objects()
-xml = dc.create_gmd_file("Update 1.2.8", raw)
-dc.export_gmd(xml, "UpdateLevel")
+xml = dc.create_gmd_file("quick_example", raw)
+dc.export_gmd(xml, "quickexample")
