@@ -54,7 +54,9 @@ Returns a powerful `Timeline` object to script events and object placement chron
 * **`.wait(seconds:int)`**: Increases the internal delay timer. Subsequent `.spawn()` calls will use this updated delay.
 * **`.create_object(obj:str/int, params:dict)`**: Adds a physical object to the level. 
     * **Smart Placement**: If `X` and `Y` are missing in `params`, Dashcode automatically places objects in a row (starting at X: -1, Y: 5) to keep your level organized.
-* **`.spawn_trigger_enabled`**: (Boolean) Set to `True` to enable `SpawnTrigger: 1` and `MultiTrigger: 1` for all generated spawn triggers.
+* **`.spawn_trigger_enabled`**: (Boolean) Set to `True` to enable `SpawnTrigger: 1` and `MultiTrigger: 1` for all generated spawn triggers (You can activate timeline manually using this!).
+* **`.spawn_trigger_on_objects`**: (Boolean) Set to `True` to enable `SpawnTrigger: 1` and `MultiTrigger: 1` for all generated objects created using `.create_object()`.
+* **`.spawn_group`**: (Int, Read-only) A group for all generated spawn triggers.
 
 ### `.export_gmd(filedata, filename="Level")`
 Saves generated data into a `.gmd` file.
