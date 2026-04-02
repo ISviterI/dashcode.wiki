@@ -50,8 +50,8 @@ Generates complex structures from a single object type.
 Returns a powerful `Timeline` object to script events and object placement chronologically!
 
 #### **Timeline Methods:**
-* **`.spawn(group:int)`**: Adds a Spawn Trigger to the level that triggers a specific Group ID. It automatically uses the accumulated `delay`.
-* **`.wait(seconds:int)`**: Increases the internal delay timer. Subsequent `.spawn()` calls will use this updated delay.
+* **`.spawn(group:str)`**: Adds a Spawn Trigger to the level that triggers a specific Group ID. It automatically uses the accumulated `delay`.
+* **`.wait(seconds:float/int)`**: Increases the internal delay timer. Subsequent `.spawn()` calls will use this updated delay.
 * **`.create_object(obj:str/int, params:dict)`**: Adds a physical object to the level. 
     * **Smart Placement**: If `X` and `Y` are missing in `params`, Dashcode automatically places objects in a row (starting at X: -1, Y: 5) to keep your level organized.
 * **`.spawn_trigger_enabled`**: (Boolean) Set to `True` to enable `SpawnTrigger: 1` and `MultiTrigger: 1` for all generated spawn triggers (You can activate timeline manually using this!).
