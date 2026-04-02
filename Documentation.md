@@ -106,11 +106,10 @@ from dashcode import Dashcode
 dc = Dashcode()
 
 # 1. Create a wall prefab and assign it to Group 1
-# Note: 'Alpha' in params won't hide blocks directly!
 wall = dc.addprefab("block", {"X": 5, "Y": 0, "EY": 5, "Group": 1}, "wall")
 
 # 2. Add an Alpha Trigger to hide Group 1
-# Alpha: 0.0 (Invisible), Duration: 0.0 (Instant)
+# Alpha: 0 (Invisible), Duration: 0 (Instant)
 dc.addobject("alpha", {"X": 0, "Y": 0, "TGroup": 1, "Alpha": 0, "Duration": 0})
 
 # 3. Add a finishing touch (Finish Line)
