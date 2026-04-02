@@ -1,4 +1,4 @@
-Dashcode examples (1.2.4):
+Dashcode examples (1.3.0):
 
 Example 1 (Spikes and orbs):
 ```python
