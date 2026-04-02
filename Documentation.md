@@ -1,4 +1,4 @@
-# Dashcode Documentation (v1.3.0)
+# Dashcode Documentation (v1.3.1)
 
 Welcome to the official documentation for **Dashcode**, a Python library designed to simplify Geometry Dash level generation (compatible with 2.2+).
 
