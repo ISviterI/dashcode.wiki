@@ -63,6 +63,7 @@ dashcode.addprefab("block", {"X": 7, "Y": 0, "Group":1, "EY": 5}, "wall")
 
 dashcode.build_timeline(
     [
+        {"Index":"block","Value":{"X":5,"Y":5}}, # you can also add any object from objects dict!
         {"Index":"toggle","Value":{"TGroup":1,"Group":2,"SpawnTrigger":1,"MultiTrigger":1}}, # toggle trigger that will destroy the wall
         {"Index":"toggle","Value":{"TGroup":1,"Group":3,"SpawnTrigger":1,"MultiTrigger":1,"ActivateGroup":1}}, # toggle trigger that brings the wall back
         {"Index":"wait","Value":0.5}, # wait so it won't activate at the start
