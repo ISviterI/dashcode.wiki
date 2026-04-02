@@ -85,6 +85,23 @@ The final packaging step:
 | **Gamemodes** | `p_cube`, `p_ship`, `p_ball`, `p_wave`, `p_swing` |
 | **Triggers** | `alpha`, `toggle`, `spawn`, `zoom`, `reverse`, `end` |
 
+All object ids in python format:
+```python
+self.objectids = {
+            "block": 1, "spike": 8, "yorb": 36, "coin": 1329,
+            "monster": 918, "bush": 128, "cloud": 129,
+            "alpha": 1007, "toggle": 1049, "rotate": 1346,
+            "zoom": 1913, "reverse": 1912, "move":901,
+            "checkpoint": 2063,
+            "spawn":1268,
+            "end": 3600,
+            "p_blue": 10, "p_yellow": 11, "p_green": 2926,
+            "p_cube": 12, "p_ship": 13, "p_ball": 47, "p_ufo": 111,
+            "p_wave": 660, "p_robot": 745, "p_spider": 1331, "p_swing": 1933,
+            "h_block":1859, "d_block":1755, "f_block":2866
+        }
+```
+
 ---
 
 ## Parameter Mapping
