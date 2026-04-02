@@ -66,7 +66,7 @@ tl = dashcode.build_timeline()
 # setup:
 tl.spawn_trigger_enabled = True # it will enable SpawnTrigger and MultiTrigger on all spawn triggers created with .spawn() (you can activate timelines manually with this)
 tl.spawn_trigger_on_objects = True # it will enable SpawnTrigger and MultiTrigger on all objects created with .create_object()
-tl.create_object("block",{"X":5,"Y":1.2}) # timelines can create objects using this!
+tl.create_object("block",{"X":5,"Y":1.1}) # timelines can create objects using this!
 tl.create_object("toggle",{"TGroup":1,"Group":3}) # toggle trigger that destroys the wall
 tl.create_object("toggle",{"TGroup":1,"Group":4, "ActivateGroup":1}) # toggle trigger that brings the wall back
 # timeline:
@@ -75,7 +75,8 @@ tl.wait(0.5) # waits 0.5 seconds
 tl.spawn(4) # activates group 4 (toggle trigger that brings the wall back)
 # done!
 
-dashcode.addobject("spawn",{"X":5,"Y":1.2,"TouchTrigger":1,"TGroup":tl.spawn_group})
+dashcode.addobject("spawn",{"X":5,"Y":1.2,"TouchTrigger":1,"TGroup":tl.spawn_group}) # adding spawn trigger that will activate the timeline
+dashcode.addobject("h_block",{"X":5,"Y":1}) # adding h block so the player doesn't die when we jump in the block
 
 # decoding and creating level
 
