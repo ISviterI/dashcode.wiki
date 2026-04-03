@@ -1,4 +1,4 @@
-# Dashcode Documentation (v1.3.1)
+# Dashcode Documentation (v1.4.0)
 
 Welcome to the official documentation for **Dashcode**, a Python library designed to simplify Geometry Dash level generation (compatible with 2.2+).
 
@@ -73,6 +73,18 @@ The final packaging step:
 1. Compresses data using `gzip`.
 2. Encodes to URL-safe `base64`.
 3. Wraps everything into a valid GD `.plist` XML structure.
+
+### `.add_variable(variable:int,value:int)`
+Adds variable to the level as ItemId
+
+### `.set_variable(variable:int,value:int,x:float,y:float,touchtrigger:bool)`
+Adds Item edit trigger that edits/creates a variable
+
+### `.if_variable(variable:int,value:int,x:float,y:float,touchtrigger:bool,truegid:int,falsegid:int,modtype:str)`
+Adds Item compare trigger that compares variable with set value, also activates true group id (truegid) if it was true and activates false id (falsegid) if it was not. Also `modtype` is one of these: `["==",">","<",">=","<=","!="]`
+
+### `.get_variable(variable:int)`
+Just returns value of an variable
 
 ---
 
