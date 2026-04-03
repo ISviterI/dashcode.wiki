@@ -103,14 +103,15 @@ self.objectids = {
             "block": 1, "spike": 8, "yorb": 36, "coin": 1329,
             "monster": 918, "bush": 128, "cloud": 129,
             "alpha": 1007, "toggle": 1049, "rotate": 1346,
-            "zoom": 1913, "reverse": 1912, "move":901,
+            "zoom": 1913, "reverse": 1912, "move": 901,
             "checkpoint": 2063,
-            "spawn":1268,
+            "spawn": 1268,
             "end": 3600,
             "p_blue": 10, "p_yellow": 11, "p_green": 2926,
             "p_cube": 12, "p_ship": 13, "p_ball": 47, "p_ufo": 111,
             "p_wave": 660, "p_robot": 745, "p_spider": 1331, "p_swing": 1933,
-            "h_block":1859, "d_block":1755, "f_block":2866
+            "h_block": 1859, "d_block": 1755, "f_block": 2866,
+            "item_edit": 3619, "item_compare": 3620, "item_display": 1615
         }
 ```
 
@@ -130,6 +131,51 @@ Use these keys in the `params` dictionary to control object properties:
 | **RotateDegrees** | 68 | Total rotation |
 | **Red / Green / Blue** | 7 / 8 / 9 | RGB Color channels |
 | **Delay** | 63 | Spawn Trigger delay |
+
+All parameters in python format:
+```python
+self.params = {
+            "NoTouch": 13,
+            "Hide": 12,
+            "Group": 57,
+            "TGroup": 51,
+            "MoveX": 28,
+            "MoveY": 29,
+            "LockToPX": 34,
+            "LockToPY": 35,
+            "UseTarget": 36,
+            "TMoveGroup": 39,
+            "Duration": 10,
+            "Alpha": 11,
+            "TouchTrigger": 11,
+            "ActivateGroup": 56,
+            "ScaleX": 128,
+            "ScaleY": 129,
+            "Zoom": 107,
+            "RotateDegrees": 68,
+            "Times360": 69,
+            "LockRot": 70,
+            "Red": 7,
+            "Green": 8,
+            "Blue": 9,
+            "Fade": 10,
+            "TargetColor": 23,
+            "Delay": 63,
+            "SpawnTrigger": 62,
+            "MultiTrigger": 87,
+            "X": 2,
+            "Y": 3,
+            "ItemA": 80,
+            "ItemB": 95,
+            "TItemId": 51,
+            "ItemValue": 77,
+            "ItemModType": 476,
+            "ItemMod": 479,
+            "Comparison": 88,
+            "2ItemMod":483,
+            "2TGroup":71,
+        }
+```
 
 ---
 
