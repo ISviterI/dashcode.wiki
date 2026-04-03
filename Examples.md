@@ -1,4 +1,4 @@
-Dashcode examples (1.3.1):
+Dashcode examples (1.4.0):
 
 Example 1 (Spikes and orbs):
 ```python
@@ -86,4 +86,41 @@ filedata = dashcode.create_gmd_file("timeline_example", decoded)
 # creating .gmd file
 
 dashcode.export_gmd(filedata,"timeline_example")
+```
+
+Example 4 (Variables):
+```python
+# getting library
+
+from dashcode import Dashcode
+
+dashcode = Dashcode()
+
+# building level
+
+dashcode.addobject("end",{"X": 10, "Y": 5}) # end trigger
+dashcode.addprefab("block", {"X": 7, "Y": 0, "Group":1, "EY": 5}, "wall") # wall
+# toggle triggers
+dashcode.addobject("toggle",{"TGroup":1,"Group":3, "SpawnTrigger":1,"MultiTrigger":1,"X":-1,"Y":3}) # toggle trigger that destroys the wall
+dashcode.addobject("toggle",{"TGroup":1,"Group":4, "ActivateGroup":1, "SpawnTrigger":1,"MultiTrigger":1,"X":-2,"Y":3}) # toggle trigger that brings the wall back
+# blocks to hit
+dashcode.addobject("block",{"X":3,"Y":1.1}) # block to hit
+dashcode.addobject("block",{"X":5,"Y":1.1}) # block to hit after
+# adding variable
+dashcode.add_variable(1,0) # creating variable 1 with value 0
+# making some triggers
+dashcode.set_variable(variable=1,value=2,x=3,y=1.2,touchtrigger=True) # item edit trigger that sets variable 1 to value 2 so the wall will destroy when we hit the next block
+dashcode.if_variable(variable=1,value=2,x=5,y=1.2,touchtrigger=True, truegid=3,falsegid=4,modtype="==") # item compare trigger that destroys the wall if the value of variable 1 is 2
+# h
+dashcode.addobject("h_block",{"X":3,"Y":1.2}) # adding h block so the player doesn't die when we jump in the block
+dashcode.addobject("h_block",{"X":5,"Y":1.2}) # same
+
+# decoding and creating level
+
+decoded = dashcode.decode_objects()
+filedata = dashcode.create_gmd_file("variables_example", decoded)
+
+# creating .gmd file
+
+dashcode.export_gmd(filedata,"variables_example")
 ```
