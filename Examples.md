@@ -1,6 +1,6 @@
 Dashcode examples (1.5.0):
 
-Example 1 (Spikes and orbs):
+## Example 1 (Spikes and orbs):
 ```python
 from dashcode import Dashcode
 dc = Dashcode()
@@ -22,7 +22,7 @@ filedata = dc.create_gmd_file("basic_example", decoded)
 dc.export_gmd(filedata,"basic_example")
 ```
 
-Example 2 (prefab):
+## Example 2 (prefabs):
 ```python
 # getting library
 
@@ -46,7 +46,7 @@ filedata = dashcode.create_gmd_file("prefab_example", decoded)
 dashcode.export_gmd(filedata,"prefab_example")
 ```
 
-Example 3 (Timeline):
+## Example 3 (Timeline):
 ```python
 # 1.3.0 UPDATE CHANGED TIMELINES! OLD CODE MAY NOT WORK!
 
@@ -88,7 +88,7 @@ filedata = dashcode.create_gmd_file("timeline_example", decoded)
 dashcode.export_gmd(filedata,"timeline_example")
 ```
 
-Example 4 (Variables):
+## Example 4 (Variables):
 ```python
 # getting library
 
@@ -125,7 +125,7 @@ filedata = dashcode.create_gmd_file("variables_example", decoded)
 dashcode.export_gmd(filedata,"variables_example")
 ```
 
-Example 5 (Advanced prefabs):
+## Example 5 (Advanced prefabs):
 ```python
 # getting library
 
