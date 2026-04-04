@@ -1,4 +1,4 @@
-# Dashcode Documentation (v1.4.1)
+# Dashcode Documentation (v1.4.2)
 
 Welcome to the official documentation for **Dashcode**, a Python library designed to simplify Geometry Dash level generation (compatible with 2.2+).
 
@@ -160,6 +160,7 @@ self.params = {
             "Green": 8,
             "Blue": 9,
             "Fade": 10,
+            "Delay":63,
             "TargetColor": 23,
             "SpawnTrigger": 62,
             "MultiTrigger": 87,
@@ -174,7 +175,7 @@ self.params = {
             "Comparison": 88,
             "2ItemMod":483,
             "2TGroup":71,
-            "Delay":292,
+            "AdvFollow_Delay":292,
             "FollowGid":71,
             "MaxSpeed":298,
             "MaxRange":308,
