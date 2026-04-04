@@ -1,4 +1,4 @@
-# Dashcode Documentation (v1.5.1)
+# Dashcode Documentation (v1.5.2)
 
 Welcome to the official documentation for **Dashcode**, a Python library designed to simplify Geometry Dash level generation (compatible with 2.2+).
 
@@ -45,12 +45,13 @@ Registers a new advanced prefab type for later use with `.addprefab()`.
 
 The `params` dictionary must contain `"advanced": True` and `"objs"` list.
 
-**Dynamic groups:** Use keys like `"variable:groupname": self.get_free_group()` to auto-assign unique group IDs.
+**Variables:** Use keys like `"variable:value": 0` to make variables you can use later.
 
 **Object parameters:** Use placeholders that get replaced when calling `.addprefab()`:
 - `"custom"` → takes value from user's params (e.g., `{"X": "custom"}`)
 - `"custom:plus:N"` → takes user's value and adds N (e.g., `{"ScaleX": "custom:plus:1"}`)
 - `"variable:xxx"` → uses the dynamic group ID defined above
+- `"freegroup"` → (works only for variables) takes the free group using `.get_free_group()`
 * **Special object type:** Use `"obj": "custom"` to let the user specify the object type via `.addprefab()`'s `obj` parameter.
 Check `\examples` for more info!
 
