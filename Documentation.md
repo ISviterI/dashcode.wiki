@@ -1,4 +1,4 @@
-# Dashcode Documentation (v1.4.2)
+# Dashcode Documentation (v1.5.0)
 
 Welcome to the official documentation for **Dashcode**, a Python library designed to simplify Geometry Dash level generation (compatible with 2.2+).
 
@@ -34,6 +34,26 @@ Modifies an existing object's properties.
 ### `.removeobject(obj)`
 Deletes an object from the internal level list.
 * **obj** (str): The raw object string to be removed.
+
+### `.create_prefab(name, params)`
+Registers a new advanced prefab type for later use with `.addprefab()`.
+
+* **name** (str): Unique name for the prefab (e.g., `"door"`).
+* **params** (dict): Dictionary defining the prefab structure.
+
+**How to create an advanced prefab:**
+
+The `params` dictionary must contain `"advanced": True` and `"objs"` list.
+
+**Dynamic groups:** Use keys like `"variable:groupname": self.get_free_group()` to auto-assign unique group IDs.
+
+**Object parameters:** Use placeholders that get replaced when calling `.addprefab()`:
+- `"custom"` → takes value from user's params (e.g., `{"X": "custom"}`)
+- `"custom:plus:N"` → takes user's value and adds N (e.g., `{"ScaleX": "custom:plus:1"}`)
+- `"variable:xxx"` → uses the dynamic group ID defined above
+* **Special object type:** Use `"obj": "custom"` to let the user specify the object type via `.addprefab()`'s `obj` parameter.
+Check `\examples` for more info!
+
 
 ### `.addprefab(obj, params, prefab)`
 Generates complex structures from a single object type.
