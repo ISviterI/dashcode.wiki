@@ -222,7 +222,7 @@ dc = Dashcode()
 wall = dc.addobject("spike", {"X": 5, "Y": 0, "EY": 5, "Group": 1})
 
 # 2. Add an Alpha Trigger to hide Group 1
-dc.addobject("alpha", {"X": 2, "Y": 5, "TGroup": 1, "Alpha": 0, "Duration": 0.5})
+dc.addobject("alpha", {"X": -1, "Y": 5, "TGroup": 1, "Alpha": 0, "Duration": 0.5})
 
 # 3. Add an end trigger
 dc.addobject("end", {"X": 20, "Y": 5})
