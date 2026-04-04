@@ -1,4 +1,4 @@
-Dashcode examples (1.4.0):
+Dashcode examples (1.5.0):
 
 Example 1 (Spikes and orbs):
 ```python
@@ -123,4 +123,74 @@ filedata = dashcode.create_gmd_file("variables_example", decoded)
 # creating .gmd file
 
 dashcode.export_gmd(filedata,"variables_example")
+```
+
+Example 5 (Advanced prefabs):
+```python
+# getting library
+
+from dashcode import Dashcode
+
+dashcode = Dashcode()
+
+# building level
+
+dashcode.create_prefab("door", { # THIS PREFAB IS ALREADY IN THE self.prefabs DICTIONARY, IT'S JUST HERE FOR EXAMPLE
+"advanced":True,
+"variable:offgroup":dashcode.get_free_group(),
+"variable:ongroup":int(dashcode.get_free_group())+1,
+"variable:doorgroup":int(dashcode.get_free_group())+2,
+"objs":[
+                {"obj":"collision_state","params":
+                    {
+                    "X":"custom",
+                    "Y":"custom",
+                    "ScaleX":"custom:plus:1",
+                    "ScaleY":"custom",
+                    "TGroup":"variable:offgroup",
+                    "2TGroup":"variable:ongroup",
+                    },
+                },
+                {"obj":"custom","params":
+                    {
+                        "X":"custom",
+                        "Y":"custom",
+                        "ScaleX":"custom",
+                        "ScaleY":"custom",
+                        "Group":"variable:doorgroup",
+                    },
+                },
+                {"obj": "toggle", "params":
+                    {
+                        "X": -2,
+                        "Y": 1,
+                        "SpawnTrigger":1,
+                        "MultiTrigger":1,
+                        "TGroup":"variable:doorgroup",
+                        "Group":"variable:ongroup"
+                    },
+                 },
+                {"obj": "toggle", "params":
+                    {
+                        "X": -3,
+                        "Y": 1,
+                        "SpawnTrigger": 1,
+                        "MultiTrigger": 1,
+                        "ActivateGroup":1,
+                        "TGroup": "variable:doorgroup",
+                        "Group": "variable:offgroup"
+                    },
+                 },
+            ]})
+
+# Use the door prefab
+dashcode.addprefab("block", {"X": 10, "Y": 0, "ScaleY":5}, "door")
+# decoding and creating level
+
+decoded = dashcode.decode_objects()
+filedata = dashcode.create_gmd_file("adv_prefab_example", decoded)
+
+# creating .gmd file
+
+dashcode.export_gmd(filedata,"adv_prefab_example")
 ```
