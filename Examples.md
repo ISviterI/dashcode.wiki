@@ -1,4 +1,4 @@
-Dashcode examples (1.5.1):
+Dashcode examples (1.5.2):
 
 ## Example 1 (Spikes and orbs):
 ```python
@@ -133,13 +133,13 @@ from dashcode import Dashcode
 
 dashcode = Dashcode()
 
-# building level
+# creating prefab
 
 dashcode.create_prefab("door", { # THIS PREFAB IS ALREADY IN THE self.prefabs DICTIONARY, IT'S JUST HERE FOR EXAMPLE
 "advanced":True,
-"variable:offgroup":dashcode.get_free_group(),
-"variable:ongroup":int(dashcode.get_free_group())+1,
-"variable:doorgroup":int(dashcode.get_free_group())+2,
+"variable:offgroup":"freegroup",
+"variable:ongroup":"freegroup",
+"variable:doorgroup":"freegroup",
 "objs":[
                 {"obj":"collision_state","params":
                     {
@@ -183,7 +183,7 @@ dashcode.create_prefab("door", { # THIS PREFAB IS ALREADY IN THE self.prefabs DI
                  },
             ]})
 
-# Use the door prefab
+# Using the door prefab
 dashcode.addprefab("block", {"X": 10, "Y": 0, "ScaleY":5}, "door")
 # decoding and creating level
 
